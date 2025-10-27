@@ -1,4 +1,5 @@
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
@@ -25,6 +26,23 @@ export default function DialerScreen() {
 
   const handlePress = (val: string) => setInput((prev) => prev + val);
   const handleBackspace = () => setInput((prev) => prev.slice(0, -1));
+
+  // Navigation handlers for call screens
+  const handleTestIncoming = () => {
+    router.push("/call/incoming");
+  };
+
+  const handleTestOutgoing = () => {
+    router.push("/call/active-outgoing");
+  };
+
+  const handleCall = () => {
+    if (input === "12") {
+      router.push("/call/active-direct");
+    } else if (input.length > 0) {
+      router.push("/call/active-outgoing");
+    }
+  };
 
   const styles = StyleSheet.create({
     container: {
@@ -167,10 +185,16 @@ export default function DialerScreen() {
 
         {/* Action Buttons */}
         <View style={styles.actionRow}>
-          <TouchableOpacity style={styles.incomingBtn}>
+          <TouchableOpacity
+            style={styles.incomingBtn}
+            onPress={handleTestIncoming}
+          >
             <Text style={styles.actionText}>Test Incoming</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.outgoingBtn}>
+          <TouchableOpacity
+            style={styles.outgoingBtn}
+            onPress={handleTestOutgoing}
+          >
             <Text style={styles.actionText}>Test Outgoing</Text>
           </TouchableOpacity>
         </View>
@@ -218,7 +242,7 @@ export default function DialerScreen() {
 
         {/* Call & Backspace */}
         <View style={styles.callRow}>
-          <TouchableOpacity style={styles.callBtn}>
+          <TouchableOpacity style={styles.callBtn} onPress={handleCall}>
             <Ionicons name="call" size={36} color="#fff" />
           </TouchableOpacity>
           <TouchableOpacity
