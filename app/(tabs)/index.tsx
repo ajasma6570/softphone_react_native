@@ -1,14 +1,9 @@
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import React, { useState } from "react";
-import {
-  SafeAreaView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { Colors, FontSizes, FontWeights, Spacing } from "@/styles";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 const KEYPAD = [
   { num: "1", letters: "" },
@@ -159,7 +154,7 @@ export default function DialerScreen() {
   });
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaProvider style={styles.container}>
       <View style={styles.content}>
         {/* Header */}
         <View style={styles.header}>
@@ -239,6 +234,6 @@ export default function DialerScreen() {
           </TouchableOpacity>
         </View>
       </View>
-    </SafeAreaView>
+    </SafeAreaProvider>
   );
 }

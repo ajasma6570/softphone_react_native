@@ -32,7 +32,7 @@ export default function Index() {
   // Show loading spinner while checking authentication
   return (
     <View style={styles.container}>
-      <ActivityIndicator size="large" color={Colors.purple} />
+      <ActivityIndicator size="large" color={Colors.difuse} />
     </View>
   );
 }

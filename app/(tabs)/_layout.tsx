@@ -8,6 +8,7 @@ import { Ionicons } from "@expo/vector-icons"; // Add this import
 export default function TabLayout() {
   return (
     <Tabs
+      initialRouteName="index" // Show dialer screen first
       screenOptions={{
         tabBarActiveTintColor: Colors.difuse,
         headerShown: false,
@@ -20,6 +21,16 @@ export default function TabLayout() {
     >
       <Tabs.Screen
         name="index"
+        options={{
+          title: "Dialer",
+          tabBarIcon: ({ color }) => (
+            <Ionicons size={28} name="keypad" color={color} /> // Use Ionicons for testing
+          ),
+          tabBarLabel: "Dialer",
+        }}
+      />
+      <Tabs.Screen
+        name="recents"
         options={{
           title: "Recents",
           tabBarIcon: ({ color }) => (
@@ -39,7 +50,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="settings"
         options={{
           title: "Settings",
           tabBarIcon: ({ color }) => (

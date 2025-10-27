@@ -1,13 +1,8 @@
 import { LoginForm } from "@/components/organisms";
 import { Colors, Spacing } from "@/styles";
 import React from "react";
-import {
-  SafeAreaView,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  View,
-} from "react-native";
+import { ScrollView, StatusBar, StyleSheet, View } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 /**
  * LoginScreen component - Main container for the login interface
@@ -33,7 +28,7 @@ export const LoginScreen: React.FC = () => {
   });
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaProvider style={styles.safeArea}>
       <StatusBar
         barStyle="dark-content"
         backgroundColor={Colors.white}
@@ -49,7 +44,7 @@ export const LoginScreen: React.FC = () => {
           <LoginForm />
         </ScrollView>
       </View>
-    </SafeAreaView>
+    </SafeAreaProvider>
   );
 };
 
