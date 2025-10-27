@@ -32,9 +32,9 @@ export const LoginForm: React.FC = React.memo(() => {
 
   // Form state
   const [formData, setFormData] = useState<LoginFormData>({
-    server: "",
-    username: "",
-    password: "",
+    server: "pbx.difusedns.com",
+    username: "test user",
+    password: "12345678",
     stunServer: "",
   });
 

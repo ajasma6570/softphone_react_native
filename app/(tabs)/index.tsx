@@ -1,27 +1,35 @@
-import { router } from "expo-router";
-import React from "react";
-import { Alert, SafeAreaView, StyleSheet, Text, View } from "react-native";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import React, { useState } from "react";
+import {
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-import { Button, DifuseLogo } from "@/components/atoms";
-import { useAuth } from "@/contexts";
 import { Colors, FontSizes, FontWeights, Spacing } from "@/styles";
 
-export default function DialerScreen() {
-  const { logout, credentials } = useAuth();
+const KEYPAD = [
+  { num: "1", letters: "" },
+  { num: "2", letters: "ABC" },
+  { num: "3", letters: "DEF" },
+  { num: "4", letters: "GHI" },
+  { num: "5", letters: "JKL" },
+  { num: "6", letters: "MNO" },
+  { num: "7", letters: "PQRS" },
+  { num: "8", letters: "TUV" },
+  { num: "9", letters: "WXYZ" },
+  { num: "*", letters: "" },
+  { num: "0", letters: "+" },
+  { num: "#", letters: "" },
+];
 
-  const handleLogout = async () => {
-    Alert.alert("Logout", "Are you sure you want to logout?", [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Logout",
-        style: "destructive",
-        onPress: async () => {
-          await logout();
-          router.replace("/login");
-        },
-      },
-    ]);
-  };
+export default function DialerScreen() {
+  const [input, setInput] = useState("");
+
+  const handlePress = (val: string) => setInput((prev) => prev + val);
+  const handleBackspace = () => setInput((prev) => prev.slice(0, -1));
 
   const styles = StyleSheet.create({
     container: {
@@ -31,67 +39,204 @@ export default function DialerScreen() {
     content: {
       flex: 1,
       padding: Spacing.lg,
-      justifyContent: "center",
+      justifyContent: "flex-start",
+    },
+    header: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: Spacing.md,
+      paddingTop: Spacing.md,
+    },
+    statusRow: {
+      flexDirection: "row",
       alignItems: "center",
     },
-    logoSection: {
-      alignItems: "center",
-      marginBottom: Spacing.xl,
+    statusDot: {
+      width: 12,
+      height: 12,
+      borderRadius: 6,
+      backgroundColor: Colors.difuse,
+      marginRight: 6,
     },
-    welcomeText: {
-      fontSize: FontSizes.title,
+    statusText: {
+      fontSize: FontSizes.input,
+      color: Colors.difuse,
       fontWeight: FontWeights.bold,
+    },
+    extText: {
+      fontSize: FontSizes.input,
+      color: Colors.navy,
+      fontWeight: FontWeights.bold,
+    },
+    actionRow: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      marginBottom: Spacing.lg,
+    },
+    incomingBtn: {
+      backgroundColor: "#E3F2FD",
+      paddingVertical: 10,
+      paddingHorizontal: 18,
+      borderRadius: 24,
+    },
+    outgoingBtn: {
+      backgroundColor: "#E8F5E9",
+      paddingVertical: 10,
+      paddingHorizontal: 18,
+      borderRadius: 24,
+    },
+    actionText: {
+      fontSize: 15,
+      color: Colors.navy,
+      fontWeight: FontWeights.semibold,
+    },
+    centeredTextRow: {
+      alignItems: "center",
+      marginBottom: Spacing.sm,
+      marginTop: Spacing.md,
+    },
+    enterText: {
+      fontSize: 22,
+      color: Colors.navy,
+      fontWeight: FontWeights.bold,
+    },
+    inputText: {
+      fontSize: 28,
       color: Colors.navy,
       textAlign: "center",
       marginBottom: Spacing.md,
+      fontWeight: FontWeights.bold,
+      minHeight: 40,
     },
-    connectionInfo: {
-      fontSize: FontSizes.input,
+    keypad: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      justifyContent: "center",
+      marginBottom: Spacing.lg,
+    },
+    keyBtn: {
+      width: 72,
+      height: 72,
+      borderRadius: 36,
+      backgroundColor: Colors.lightGray,
+      margin: 10,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    keyNum: {
+      fontSize: 28,
+      color: Colors.navy,
+      fontWeight: FontWeights.bold,
+    },
+    keyLetters: {
+      fontSize: 12,
       color: Colors.textGray,
-      textAlign: "center",
-      marginBottom: Spacing.xl,
     },
-    placeholderText: {
-      fontSize: FontSizes.input,
-      color: Colors.textGray,
-      textAlign: "center",
-      marginBottom: Spacing.xl,
-      fontStyle: "italic",
+    callRow: {
+      flexDirection: "row",
+      justifyContent: "flex-end",
+      alignItems: "center",
+      marginBottom: Spacing.md,
+      width: "82%",
     },
-    logoutSection: {
-      width: "100%",
-      maxWidth: 300,
+    callBtn: {
+      width: 72,
+      height: 72,
+      borderRadius: 36,
+      backgroundColor: Colors.difuse,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    backspaceBtn: {
+      width: 72,
+      height: 72,
+      borderRadius: 36,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingStart: 30,
     },
   });
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
-        <View style={styles.logoSection}>
-          <DifuseLogo size={80} showText={true} />
+        {/* Header */}
+        <View style={styles.header}>
+          <View style={styles.statusRow}>
+            <View style={styles.statusDot} />
+            <Text style={styles.statusText}>Registered</Text>
+          </View>
+          <Text style={styles.extText}>Ext. 1001</Text>
         </View>
 
-        <Text style={styles.welcomeText}>Welcome to Difuse Phone</Text>
+        {/* Action Buttons */}
+        <View style={styles.actionRow}>
+          <TouchableOpacity style={styles.incomingBtn}>
+            <Text style={styles.actionText}>Test Incoming</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.outgoingBtn}>
+            <Text style={styles.actionText}>Test Outgoing</Text>
+          </TouchableOpacity>
+        </View>
 
-        {credentials && (
-          <Text style={styles.connectionInfo}>
-            Connected as: {credentials.username}
-            {"\n"}
-            Server: {credentials.server}
+        {/* Enter Number */}
+        <View style={styles.centeredTextRow}>
+          <Text style={styles.inputText}>
+            {input.length > 0 ? (
+              input
+            ) : (
+              <Text style={{ color: Colors.textGray }}>Enter number</Text>
+            )}
           </Text>
-        )}
+        </View>
 
-        <Text style={styles.placeholderText}>
-          Dialer interface will be implemented here
-        </Text>
+        {/* Input Display */}
 
-        <View style={styles.logoutSection}>
-          <Button
-            title="Logout"
-            onPress={handleLogout}
-            variant="secondary"
-            fullWidth
-          />
+        {/* Keypad */}
+        <View style={styles.keypad}>
+          {KEYPAD.map((key, idx) => (
+            <TouchableOpacity
+              key={key.num + idx}
+              style={styles.keyBtn}
+              onPress={() => handlePress(key.num)}
+            >
+              {key.letters ? (
+                <>
+                  <Text style={styles.keyNum}>{key.num}</Text>
+                  <Text style={styles.keyLetters}>{key.letters}</Text>
+                </>
+              ) : (
+                <View
+                  style={{
+                    flex: 1,
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <Text style={styles.keyNum}>{key.num}</Text>
+                </View>
+              )}
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* Call & Backspace */}
+        <View style={styles.callRow}>
+          <TouchableOpacity style={styles.callBtn}>
+            <Ionicons name="call" size={36} color="#fff" />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.backspaceBtn}
+            onPress={handleBackspace}
+            disabled={input.length === 0}
+          >
+            <MaterialIcons
+              name="backspace"
+              size={32}
+              color={input.length > 0 ? Colors.navy : Colors.textGray}
+            />
+          </TouchableOpacity>
         </View>
       </View>
     </SafeAreaView>
